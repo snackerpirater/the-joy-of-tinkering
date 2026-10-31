@@ -16,6 +16,7 @@ public class JOTFluidTextures extends AbstractFluidTextureProvider {
 	@Override
 	public void addTextures() {
 		texture(JOTFluids.moltenSlimebronze).root(JoyOfTinkering.id("fluid/molten_slimebronze/")).still().flowing().color(0xffffffff).overlay().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
+		texture(JOTFluids.moltenReverberite).root(JoyOfTinkering.id("fluid/molten_reverberite/")).still().flowing().color(0xffffffff).overlay().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
 	}
 
 	@Override

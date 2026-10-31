@@ -51,6 +51,7 @@
     "tconstruct:molten_refined_obsidian_fluid",
     "tconstruct:molten_refined_glowstone_fluid",
     "tconstruct:molten_nicrosil_fluid",
-    "joy_of_tinkering:molten_slimebronze_fluid"
+    "joy_of_tinkering:molten_slimebronze_fluid",
+    "joy_of_tinkering:molten_reverberite_fluid"
   ]
 }

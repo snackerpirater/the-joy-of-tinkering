@@ -73,6 +73,7 @@ public class JOTItemTags extends ItemTagsProvider {
 		addCast.accept(JOTItems.firingMechanismCast);
 		tag(TOOL_PARTS).add(JOTItems.GUN_BARREL.get(), JOTItems.FIRING_MECHANISM.get(), JOTItems.BULLET_CASING.get());
 		addMetalTags(JOTBlocks.slimebronze);
+		addMetalTags(JOTBlocks.reverberite);
 		copy(TinkerTags.Blocks.ANVIL_METAL, ANVIL_METAL);
 
 		tag(magmadaptiveConsumable).add(Items.MAGMA_CREAM, Items.MAGMA_BLOCK, TinkerFluids.magmaBottle.get());

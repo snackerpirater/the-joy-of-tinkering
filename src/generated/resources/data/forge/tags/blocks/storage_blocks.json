@@ -1,6 +1,8 @@
 {
   "values": [
     "#forge:storage_blocks/slimebronze",
-    "#forge:storage_blocks/slimebronze"
+    "#forge:storage_blocks/reverberite",
+    "#forge:storage_blocks/slimebronze",
+    "#forge:storage_blocks/reverberite"
   ]
 }

@@ -7,10 +7,11 @@
         "flat": 1.0
       },
       "damage_mult": {
-        "flat": 1.0
+        "flat": 0.75
       },
       "max_targets": {
-        "flat": 3
+        "each_level": 1,
+        "flat": 1
       }
     },
     {

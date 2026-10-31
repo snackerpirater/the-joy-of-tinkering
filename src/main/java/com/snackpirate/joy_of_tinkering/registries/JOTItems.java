@@ -73,6 +73,10 @@ public class JOTItems {
 		output.accept(JOTBlocks.slimebronze.getNugget());
 		output.accept(JOTBlocks.slimebronze);
 		output.accept(JOTFluids.moltenSlimebronze.getBucket());
+		output.accept(JOTBlocks.reverberite.getIngot());
+		output.accept(JOTBlocks.reverberite.getNugget());
+		output.accept(JOTBlocks.reverberite);
+		output.accept(JOTFluids.moltenReverberite.getBucket());
 		output.accept(BUCKET_OF_SLIME);
 		output.accept(BUCKET_OF_MAGMA_CUBE);
 		output.accept(BUCKET_OF_TERRACUBE);

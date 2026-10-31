@@ -87,12 +87,13 @@ public class JOTBlockTags extends BlockTagsProvider {
 					moltenRefinedObsidian.getBlock(),
 					moltenRefinedGlowstone.getBlock(),
 					moltenNicrosil.getBlock(),
-					JOTFluids.moltenSlimebronze.getBlock());
+					JOTFluids.moltenSlimebronze.getBlock(),
+						JOTFluids.moltenReverberite.getBlock());
 		addMetalTags(JOTBlocks.slimebronze, true);
-
-		this.tag(Tags.Blocks.STORAGE_BLOCKS).addTag(JOTBlocks.slimebronze.getBlockTag());
-		this.tag(TinkerTags.Blocks.ANVIL_METAL).addTag(JOTBlocks.slimebronze.getBlockTag());
-		tagBlocks(MINEABLE_WITH_PICKAXE, NEEDS_IRON_TOOL, JOTBlocks.slimebronze);
+		addMetalTags(JOTBlocks.reverberite, true);
+		this.tag(Tags.Blocks.STORAGE_BLOCKS).addTags(JOTBlocks.slimebronze.getBlockTag(), JOTBlocks.reverberite.getBlockTag());
+		this.tag(TinkerTags.Blocks.ANVIL_METAL).addTags(JOTBlocks.slimebronze.getBlockTag(), JOTBlocks.reverberite.getBlockTag());
+		tagBlocks(MINEABLE_WITH_PICKAXE, NEEDS_IRON_TOOL, JOTBlocks.slimebronze, JOTBlocks.reverberite);
 
 	}
 	@SafeVarargs

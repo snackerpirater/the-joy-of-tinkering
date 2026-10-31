@@ -35,4 +35,6 @@ public class JOTBlocks {
 	}
 
 	public static final MetalItemObject slimebronze = BLOCKS.registerMetal("slimebronze", () -> new SlimesteelBlock(metalBuilder(MapColor.COLOR_ORANGE).noOcclusion()), TOOLTIP_BLOCK_ITEM, ITEM_PROPS);
+
+	public static final MetalItemObject reverberite = BLOCKS.registerMetal("reverberite", metalBuilder(MapColor.COLOR_CYAN).noOcclusion(), TOOLTIP_BLOCK_ITEM, ITEM_PROPS);
 }

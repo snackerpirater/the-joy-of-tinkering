@@ -29,6 +29,7 @@ public class JOTFluidTags extends FluidTagsProvider {
 	@SuppressWarnings("unchecked")
 	protected void addTags(HolderLookup.@NotNull Provider pProvider) {
 		fluidTag(JOTFluids.moltenSlimebronze);
-		this.tag(TinkerTags.Fluids.METAL_TOOLTIPS).addTags(JOTFluids.moltenSlimebronze.getTag());
+		fluidTag(JOTFluids.moltenReverberite);
+		this.tag(TinkerTags.Fluids.METAL_TOOLTIPS).addTags(JOTFluids.moltenSlimebronze.getTag(), JOTFluids.moltenReverberite.getTag());
 	}
 }

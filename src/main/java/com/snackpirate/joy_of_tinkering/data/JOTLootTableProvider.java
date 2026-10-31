@@ -42,6 +42,7 @@ public class JOTLootTableProvider extends LootTableProvider {
 		@Override
 		protected void generate() {
 			this.dropSelf(JOTBlocks.slimebronze.get());
+			this.dropSelf(JOTBlocks.reverberite.get());
 		}
 	}
 }
