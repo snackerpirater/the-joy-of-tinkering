@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "joy_of_tinkering:reverberite_ingot",
+  "key": {
+    "#": {
+      "tag": "forge:nuggets/reverberite"
+    },
+    "*": {
+      "item": "joy_of_tinkering:reverberite_nugget"
+    }
+  },
+  "pattern": [
+    "###",
+    "#*#",
+    "###"
+  ],
+  "result": {
+    "item": "joy_of_tinkering:reverberite_ingot"
+  },
+  "show_notification": true
+}

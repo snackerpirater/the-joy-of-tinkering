@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 241,
+  "fluid": {
+    "amount": 810,
+    "tag": "joy_of_tinkering:molten_reverberite"
+  },
+  "result": {
+    "tag": "forge:storage_blocks/reverberite"
+  }
+}

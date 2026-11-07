@@ -16,7 +16,7 @@ public class JOTFluids {
 
 	public static final FlowingFluidObject<ForgeFlowingFluid> moltenSlimebronze = FLUIDS.register("molten_slimebronze").type(hot()).bucket().block(BurningLiquidBlock.createBurning(MapColor.COLOR_ORANGE, 12, 10, 2f)).flowing();
 
-	public static final FlowingFluidObject<ForgeFlowingFluid> moltenReverberite = FLUIDS.register("molten_reverberite").type(hot()).bucket().block(BurningLiquidBlock.createBurning(MapColor.COLOR_CYAN, 12, 10, 2.5f)).flowing();
+	public static final FlowingFluidObject<ForgeFlowingFluid> moltenReverberite = FLUIDS.register("molten_reverberite").type(hot().temperature(1800)).bucket().block(BurningLiquidBlock.createBurning(MapColor.COLOR_CYAN, 12, 10, 2.5f)).flowing();
 
 	public static void register(IEventBus eventBus) {
 		FLUIDS.register(eventBus);

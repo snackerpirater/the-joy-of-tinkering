@@ -2,5 +2,14 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "joy_of_tinkering:item/reverberite_ingot"
+  },
+  "loader": "forge:item_layers",
+  "forge_data": {
+    "layers": {
+      "0": {
+        "sky_light": 15,
+        "block_light": 15
+      }
+    }
   }
 }

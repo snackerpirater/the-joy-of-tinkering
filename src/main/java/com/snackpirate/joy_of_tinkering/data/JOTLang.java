@@ -206,8 +206,8 @@ public class JOTLang extends LanguageProvider {
 		if (!desc.isEmpty())
 			add("material.joy_of_tinkering." + id + ".encyclopedia", desc);
 	}
+
 	public void addMaterialVariant(MaterialVariantId variant, String name) {
 		add("material.joy_of_tinkering." + variant.getId().getPath() + "." + variant.getVariant(), name);
 	}
-
 }

@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:storage_blocks/reverberite"
+  },
+  "leftover": {
+    "count": 1,
+    "tag": "forge:ingots/reverberite"
+  },
+  "material": "joy_of_tinkering:reverberite",
+  "needed": 1,
+  "value": 9
+}

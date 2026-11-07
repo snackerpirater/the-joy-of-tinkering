@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "joy_of_tinkering:reverberite",
+  "result": {
+    "amount": 90,
+    "fluid": "joy_of_tinkering:molten_reverberite"
+  },
+  "temperature": 1500
+}

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:ingots/reverberite"
+  },
+  "result": {
+    "amount": 90,
+    "fluid": "joy_of_tinkering:molten_reverberite"
+  },
+  "temperature": 1500,
+  "time": 80
+}

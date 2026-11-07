@@ -6,7 +6,7 @@
         "items": [
           {
             "items": [
-              "joy_of_tinkering:slimebronze_ingot"
+              "joy_of_tinkering:slimebronze_nugget"
             ]
           }
         ]
@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "joy_of_tinkering:crafting/materialsslimebronze_nugget_from_ingot"
+        "recipe": "joy_of_tinkering:crafting/materials/slimebronze_ingot_from_nuggets"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "joy_of_tinkering:crafting/materialsslimebronze_nugget_from_ingot"
+      "joy_of_tinkering:crafting/materials/slimebronze_ingot_from_nuggets"
     ]
   },
   "sends_telemetry_event": false

@@ -197,7 +197,7 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 				.addInput(TinkerFluids.earthSlime.ingredient(FluidValues.SLIMEBALL))
 				.addInput(TinkerFluids.moltenClay.ingredient(FluidValues.BRICK))
 				.save(consumer, prefix(JOTFluids.moltenSlimebronze, alloyFolder));
-		metalCrafting(consumer, JOTBlocks.slimebronze, "crafting/materials");
+		metalCrafting(consumer, JOTBlocks.slimebronze, "crafting/materials/");
 
 		ModifierRecipeBuilder.modifier(junkshot)
 				.addInput(TinkerMaterials.steel.getIngotTag(), 1)
@@ -255,6 +255,20 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 //		consumer.accept(new SimpleFinishedRecipe(location(slotlessFolder + "elytra_banner"), elytraBannerModifierSerializer.get()));
 		LoadableFinishedRecipe.save(consumer, BannerElytraModifierRecipe.LOADER, new BannerElytraModifierRecipe(location(slotlessFolder + "elytra_banner"), Ingredient.of(TinkerFluids.slimeBottle.get(SlimeType.SKY))));
 		ToolBuildingRecipeBuilder.toolBuildingRecipe(JOTItems.greatmace.get()).save(consumer, location(buildingFolder + "greatmace"));
+
+
+
+		metalMaterialRecipe(consumer, JOTMaterialIds.reverberite, materialsFolder, "reverberite", false);
+		materialMeltingCasting(consumer, JOTMaterialIds.reverberite, JOTFluids.moltenReverberite, materialsFolder);
+		metal(consumer, JOTFluids.moltenReverberite).metal();
+
+		AlloyRecipeBuilder.alloy(JOTFluids.moltenReverberite, FluidValues.INGOT * 4)
+				.addInput(TinkerFluids.moltenIron.ingredient(FluidValues.INGOT * 2))
+				.addInput(TinkerFluids.moltenAmethyst.ingredient(FluidValues.GEM))
+				.addInput(TinkerFluids.moltenClay.ingredient(FluidValues.BRICK))
+				.save(consumer, prefix(JOTFluids.moltenReverberite, alloyFolder));
+		metalCrafting(consumer, JOTBlocks.reverberite, "crafting/materials/");
+
 	}
 
 	private static final String buildingFolder = "tools/building/";

@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "amount": 180,
+      "tag": "forge:molten_iron"
+    },
+    {
+      "amount": 100,
+      "tag": "tconstruct:molten_amethyst"
+    },
+    {
+      "amount": 250,
+      "tag": "tconstruct:molten_clay"
+    }
+  ],
+  "result": {
+    "amount": 360,
+    "fluid": "joy_of_tinkering:molten_reverberite"
+  },
+  "temperature": 1500
+}

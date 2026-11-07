@@ -6,7 +6,7 @@
         "items": [
           {
             "items": [
-              "joy_of_tinkering:slimebronze_block"
+              "joy_of_tinkering:reverberite_ingot"
             ]
           }
         ]
@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "joy_of_tinkering:crafting/materialsslimebronze_ingot_from_block"
+        "recipe": "joy_of_tinkering:crafting/materials/reverberite_block_from_ingots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -28,7 +28,7 @@
   ],
   "rewards": {
     "recipes": [
-      "joy_of_tinkering:crafting/materialsslimebronze_ingot_from_block"
+      "joy_of_tinkering:crafting/materials/reverberite_block_from_ingots"
     ]
   },
   "sends_telemetry_event": false

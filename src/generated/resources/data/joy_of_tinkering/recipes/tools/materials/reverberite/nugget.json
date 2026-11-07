@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:nuggets/reverberite"
+  },
+  "material": "joy_of_tinkering:reverberite",
+  "needed": 9,
+  "value": 1
+}
