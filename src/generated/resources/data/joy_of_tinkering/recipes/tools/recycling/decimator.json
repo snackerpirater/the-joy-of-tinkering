@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:part_builder_tool_recycling",
+  "parts": [
+    "tconstruct:large_plate",
+    "joy_of_tinkering:firing_mechanism",
+    "tconstruct:large_plate",
+    "tconstruct:tough_handle"
+  ],
+  "pattern": {
+    "item": "tconstruct:venom_bottle"
+  },
+  "tools": {
+    "item": "joy_of_tinkering:decimator"
+  }
+}

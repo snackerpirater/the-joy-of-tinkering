@@ -257,7 +257,6 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 		ToolBuildingRecipeBuilder.toolBuildingRecipe(JOTItems.greatmace.get()).save(consumer, location(buildingFolder + "greatmace"));
 
 
-
 		metalMaterialRecipe(consumer, JOTMaterialIds.reverberite, materialsFolder, "reverberite", false);
 		materialMeltingCasting(consumer, JOTMaterialIds.reverberite, JOTFluids.moltenReverberite, materialsFolder);
 		metal(consumer, JOTFluids.moltenReverberite).metal();
@@ -268,6 +267,14 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 				.addInput(TinkerFluids.moltenClay.ingredient(FluidValues.BRICK))
 				.save(consumer, prefix(JOTFluids.moltenReverberite, alloyFolder));
 		metalCrafting(consumer, JOTBlocks.reverberite, "crafting/materials/");
+
+
+		PartBuilderToolRecycleBuilder.tool(JOTItems.DECIMATOR)
+				.part(TinkerToolParts.largePlate)
+				.part(JOTItems.FIRING_MECHANISM)
+				.part(TinkerToolParts.largePlate)
+				.part(TinkerToolParts.toughHandle)
+				.save(consumer, location(recyclingFolder + "decimator"));
 
 	}
 
