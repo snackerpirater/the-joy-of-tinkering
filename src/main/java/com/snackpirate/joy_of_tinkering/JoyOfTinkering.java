@@ -206,6 +206,7 @@ public class JoyOfTinkering {
 			ModifierModule.LOADER.register(id("place_block_tool_inventory"), PlaceBlockFromToolInventoryModule.LOADER);
 			ModifierModule.LOADER.register(id("echo_melee_hits"), EchoMeleeHitsModule.LOADER);
             ModifierModule.LOADER.register(id("echo_projectile_hits"), EchoProjectileHitsModule.LOADER);
+			ModifierModule.LOADER.register(id("echo_counterattack"), EchoCounterattackModule.LOADER);
 
 			ToolStackPredicate.LOADER.register(id("has_overslime"), JOTModifierProvider.HAS_OVERSLIME.getLoader());
 		}

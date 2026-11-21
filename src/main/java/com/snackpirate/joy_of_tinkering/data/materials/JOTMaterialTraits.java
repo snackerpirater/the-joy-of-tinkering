@@ -54,6 +54,7 @@ public class JOTMaterialTraits extends AbstractMaterialTraitDataProvider {
 		addDefaultTraits(glowBerryVine, ModifierIds.lightspeed);
 
         addDefaultTraits(reverberite, JOTModifierIds.echoic);
+		addDefaultTraits(sculkbone, JOTModifierIds.echoic);
 	}
 
 	@Override

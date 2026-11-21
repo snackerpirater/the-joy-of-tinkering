@@ -14,6 +14,8 @@ import slimeknights.tconstruct.tools.data.material.MaterialIds;
 import slimeknights.tconstruct.tools.stats.*;
 
 import static com.snackpirate.joy_of_tinkering.registries.JOTMaterialIds.*;
+import static net.minecraft.world.item.Tiers.IRON;
+
 import java.util.List;
 
 public class JOTMaterialStats extends AbstractMaterialStatsDataProvider {
@@ -161,22 +163,22 @@ public class JOTMaterialStats extends AbstractMaterialStatsDataProvider {
 				new FiringMechanismMaterialStats(6, -0.05f, 2.25f),
 				JOTToolStats.Statless.BULLET_CASING);
 
-        //TODO: Tier 4 stats
-        addMaterialStats(reverberite,
-                new HeadMaterialStats(480, 7.5f, Tiers.DIAMOND, 2.5f),
-                new HandleMaterialStats(0f, -0.1f, 0.05f, 0.05f),
-                StatlessMaterialStats.BINDING,
-                new PlatingMaterialStats(PlatingMaterialStats.HELMET, 318, 2, 2, 0.1f),
-                new PlatingMaterialStats(PlatingMaterialStats.CHESTPLATE, 458, 6, 2, 0.1f),
-                new PlatingMaterialStats(PlatingMaterialStats.LEGGINGS, 430, 5, 2, 0.1f),
-                new PlatingMaterialStats(PlatingMaterialStats.BOOTS, 374, 2, 2, 0.1f),
-                new PlatingMaterialStats(PlatingMaterialStats.SHIELD, 514, 1, 2, 0.1f),
-                StatlessMaterialStats.MAILLE,
-                new LimbMaterialStats(480, -0.1f, 0.1f, -0.1f),
-                new GripMaterialStats(-0.05f, -0.1f, 2.5f),
-                new GunBarrelMaterialStats(1040, -0.05f, 0.15f),
-                new FiringMechanismMaterialStats(6, -0.05f, 2.25f),
-                JOTToolStats.Statless.BULLET_CASING);
+		//TODO: Tier 4 stats
+		addMaterialStats(reverberite,
+				new HeadMaterialStats(480, 7.5f, Tiers.DIAMOND, 2.5f),
+				new HandleMaterialStats(0f, -0.1f, 0.05f, 0.05f),
+				StatlessMaterialStats.BINDING,
+				new PlatingMaterialStats(PlatingMaterialStats.HELMET, 318, 2, 2, 0.1f),
+				new PlatingMaterialStats(PlatingMaterialStats.CHESTPLATE, 458, 6, 2, 0.1f),
+				new PlatingMaterialStats(PlatingMaterialStats.LEGGINGS, 430, 5, 2, 0.1f),
+				new PlatingMaterialStats(PlatingMaterialStats.BOOTS, 374, 2, 2, 0.1f),
+				new PlatingMaterialStats(PlatingMaterialStats.SHIELD, 514, 1, 2, 0.1f),
+				StatlessMaterialStats.MAILLE,
+				new LimbMaterialStats(480, -0.1f, 0.1f, -0.1f),
+				new GripMaterialStats(-0.05f, -0.1f, 2.5f),
+				new GunBarrelMaterialStats(1040, -0.05f, 0.15f),
+				new FiringMechanismMaterialStats(6, -0.05f, 2.25f),
+				JOTToolStats.Statless.BULLET_CASING);
 
 		addMaterialStats(MaterialIds.gunpowder, new PropellantMaterialStats(3f));
 		addMaterialStats(MaterialIds.blaze, new PropellantMaterialStats(2.5f));
@@ -191,6 +193,17 @@ public class JOTMaterialStats extends AbstractMaterialStatsDataProvider {
 		addMaterialStats(shimmervine, StatlessMaterialStats.BOWSTRING, StatlessMaterialStats.BINDING, RepairStats.laces(220), StatlessMaterialStats.CUIRASS);
 
 		addMaterialStats(glowBerryVine, StatlessMaterialStats.BOWSTRING, StatlessMaterialStats.BINDING, RepairStats.laces(90), StatlessMaterialStats.CUIRASS);
+		addMaterialStats(sculkbone,
+				new SkullStats(102),
+				new HeadMaterialStats(530, 6f, IRON, 3f),
+				HandleMaterialStats.multipliers().durability(0.85f).attackDamage(1.05f).attackSpeed(1.2f).build(),
+				StatlessMaterialStats.BINDING,
+				new LimbMaterialStats(530, 0.1f, 0.1f, -0.3f),
+				new GripMaterialStats(-0.15f, -0.10f, 3f),
+				StatlessMaterialStats.ARROW_SHAFT,
+				StatlessMaterialStats.SHIELD_CORE,
+				RepairStats.ribcage(205));
+
 	}
 
 	public void gunFromBowStats(MaterialId id, LimbMaterialStats limb, GripMaterialStats grip, int maxAmmo, float power) {

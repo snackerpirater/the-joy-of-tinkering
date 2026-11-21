@@ -31,7 +31,7 @@
         "type": "tconstruct:grey_to_color",
         "palette": {
           "000": "FF000000",
-          "063": "FF009295",
+          "063": "FF29A6EB",
           "102": "FF29DFEB",
           "140": "FF111B21",
           "178": "FF052A32",

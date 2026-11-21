@@ -210,6 +210,7 @@ public class JOTModifierProvider extends AbstractModifierProvider {
 				.addModule(new EchoMeleeHitsModule(LevelingValue.flat(1f), LevelingValue.flat(0.75f), new LevelingInt(1, 1)))
 				.addModule(MobEffectModule.builder(JOTEffects.echoing.get()).chance(LevelingValue.ONE).applyBeforeMelee(true).time(RandomLevelingValue.perLevel(60f, 40f)).buildWeapon())
                 .addModule(new EchoProjectileHitsModule(LevelingValue.flat(1f), LevelingValue.flat(1f), LevelingInt.flat(3)))
+				.addModule(new EchoCounterattackModule(LevelingValue.flat(1f), LevelingValue.flat(1), LevelingInt.flat(3), LevelingValue.ZERO, 1, ModifierCondition.ANY_TOOL))
 //                .addModule(MobEffectModule.builder(JOTEffects.echoing.get()).chance(LevelingValue.ONE).applyBeforeMelee(true).time(RandomLevelingValue.perLevel(60f, 40f)).buildWeapon())
                 .build();
 	}

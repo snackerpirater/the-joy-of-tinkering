@@ -13,6 +13,7 @@ public class JOTMaterialIds {
 	public static final MaterialVariantId twistedShimmervine = MaterialVariantId.create(shimmervine, "twisting");
 	public static final MaterialVariantId crimsonShimmervine = MaterialVariantId.create(shimmervine, "weeping");
 	public static final MaterialId reverberite = createMaterial("reverberite");
+	public static final MaterialId sculkbone = createMaterial("sculkbone");
     private static MaterialId createMaterial(String name) {
 		return new MaterialId(JoyOfTinkering.id(name));
 	}

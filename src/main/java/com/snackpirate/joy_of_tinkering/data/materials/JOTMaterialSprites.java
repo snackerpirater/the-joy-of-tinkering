@@ -5,6 +5,7 @@ import com.snackpirate.joy_of_tinkering.items.tools.FiringMechanismMaterialStats
 import com.snackpirate.joy_of_tinkering.items.tools.GunBarrelMaterialStats;
 import com.snackpirate.joy_of_tinkering.items.tools.JOTToolStats;
 import com.snackpirate.joy_of_tinkering.items.tools.PropellantMaterialStats;
+import com.snackpirate.joy_of_tinkering.registries.JOTMaterialIds;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.data.ExistingFileHelper;
@@ -14,6 +15,7 @@ import slimeknights.tconstruct.library.client.data.material.AbstractMaterialSpri
 import slimeknights.tconstruct.library.client.data.spritetransformer.GreyToColorMapping;
 import slimeknights.tconstruct.library.client.data.spritetransformer.GreyToSpriteTransformer;
 import slimeknights.tconstruct.library.client.data.spritetransformer.RecolorSpriteTransformer;
+import slimeknights.tconstruct.tools.data.material.MaterialIds;
 import slimeknights.tconstruct.tools.stats.StatlessMaterialStats;
 
 import static com.snackpirate.joy_of_tinkering.registries.JOTMaterialIds.*;
@@ -107,13 +109,28 @@ public class JOTMaterialSprites extends AbstractMaterialSpriteProvider {
                 .statType(FiringMechanismMaterialStats.ID)
                 .fallbacks("crystalline", "metal_contrast", "metal")
                 .transformer(new RecolorSpriteTransformer(GreyToColorMapping.builderFromBlack()
-                        .addARGB(63,  0xFF009295)
+                        .addARGB(63,  0xFF29a6eb)
                         .addARGB(102, 0xFF29dfeb)
                         .addARGB(140, 0xFF111b21)
                         .addARGB(178, 0xFF052a32)
                         .addARGB(216, 0xFF034150)
                         .addARGB(255, 0xFF0a5060)
                         .build()));
+		ResourceLocation sculkboneBorder = JoyOfTinkering.id("item/material/sculkbone_border");
+		buildMaterial(sculkbone)
+				.meleeHarvest().ranged().shieldCore().arrowShaft().ribcage()
+				.fallbacks("bone")
+				.transformer(GreyToSpriteTransformer.builderFromBlack()
+						.addARGB(25, 0xFF565f59)
+						.addTexture(26, sculkboneBorder)
+						.addTexture(102, sculkboneBorder)
+						.addARGB(140, 0xFF819988)
+						.addARGB(178, 0xFFa2af86)
+						.addARGB(216, 0xFFbbc39b)
+						.addARGB(255, 0xFFd1d6b6)
+						.build()
+				);
+
 	}
 	public static class RenderInfo extends AbstractMaterialRenderInfoProvider {
 
@@ -130,6 +147,7 @@ public class JOTMaterialSprites extends AbstractMaterialSpriteProvider {
 			buildRenderInfo(twistedShimmervine).color(0x05dfc6).fallbacks("primitive", "cloth").luminosity(9);
 			buildRenderInfo(sugar).color(0xffffff).fallbacks("crystal");
             buildRenderInfo(reverberite).color(0x007782).fallbacks("crystalline", "metal_contrast", "metal").luminosity(7);
+			buildRenderInfo(sculkbone).color(0xd1d6b6).fallbacks("bone");
 		}
 
 		@Override

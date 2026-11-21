@@ -9,6 +9,7 @@ import com.snackpirate.joy_of_tinkering.modifiers.models.TrimElytraTextureSuppli
 import com.snackpirate.joy_of_tinkering.registries.JOTEffects;
 import com.snackpirate.joy_of_tinkering.registries.JOTEntities;
 import com.snackpirate.joy_of_tinkering.registries.JOTItems;
+import com.snackpirate.joy_of_tinkering.registries.JOTMaterialIds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.client.model.SkullModel;
@@ -24,11 +25,13 @@ import net.minecraftforge.common.util.Lazy;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.client.model.TinkerItemProperties;
 import slimeknights.tconstruct.library.client.model.tools.ToolModel;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.tools.client.SlimeskullArmorModel;
 import slimeknights.tconstruct.tools.data.material.MaterialIds;
+import slimeknights.tconstruct.world.client.SkullModelHelper;
 
 import java.util.*;
 import java.util.function.Function;
@@ -40,13 +43,17 @@ public class JOTClientEvents {
 
 	@SubscribeEvent
 	static void registerRenderers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+		Supplier<LayerDefinition> headOverlayCustom = Lazy.of(() -> SkullModelHelper.createHeadHatLayer(0, 16, 32, 32));
+
 		Supplier<LayerDefinition> normalHead = Lazy.of(SkullModel::createMobHeadLayer);
 		registerLayerDefinition(event, JOTHeadType.SLIME, normalHead);
 		registerLayerDefinition(event, JOTHeadType.SKYSLIME, normalHead);
 		registerLayerDefinition(event, JOTHeadType.ENDERSLIME, normalHead);
 		registerLayerDefinition(event, JOTHeadType.MAGMA_CUBE, normalHead);
 		registerLayerDefinition(event, JOTHeadType.TERRACUBE, normalHead);
+		event.registerLayerDefinition(SHRIEKER, headOverlayCustom);
 	}
+	public static final ModelLayerLocation SHRIEKER = new ModelLayerLocation(JoyOfTinkering.id("shrieker_skull"), "main");
 
 	@SubscribeEvent
 	static void clientSetup(FMLClientSetupEvent event) {
@@ -56,6 +63,7 @@ public class JOTClientEvents {
 			registerHeadModel(JOTHeadType.ENDERSLIME, MaterialIds.enderslime, JoyOfTinkering.id("textures/entity/skull/enderslime.png"));
 			registerHeadModel(JOTHeadType.MAGMA_CUBE, MaterialIds.magma, JoyOfTinkering.id("textures/entity/skull/magma_cube.png"));
 			registerHeadModel(JOTHeadType.TERRACUBE, MaterialIds.clay, JoyOfTinkering.id("textures/entity/skull/terracube.png"));
+			SlimeskullArmorModel.registerHeadModel(JOTMaterialIds.sculkbone, SHRIEKER, JoyOfTinkering.id("textures/entity/skull/shrieker.png"));
 
 			TinkerItemProperties.registerToolProperties(JOTItems.BULLET);
 			TinkerItemProperties.registerToolProperties(JOTItems.REVOLVER);

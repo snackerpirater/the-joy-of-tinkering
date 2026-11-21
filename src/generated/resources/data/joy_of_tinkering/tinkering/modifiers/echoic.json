@@ -37,6 +37,21 @@
       "max_targets": {
         "flat": 3
       }
+    },
+    {
+      "type": "joy_of_tinkering:echo_counterattack",
+      "chance": {
+        "flat": 1.0
+      },
+      "constant_damage": {
+        "flat": 1.0
+      },
+      "durability_usage": 1,
+      "max_targets": {
+        "flat": 3
+      },
+      "random_damage": {},
+      "tool_condition": {}
     }
   ]
 }
