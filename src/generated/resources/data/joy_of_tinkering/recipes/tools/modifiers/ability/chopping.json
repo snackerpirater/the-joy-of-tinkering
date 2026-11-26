@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "tag": "minecraft:logs"
+    },
+    {
+      "tag": "forge:ingots/steel"
+    },
+    {
+      "tag": "minecraft:logs"
+    }
+  ],
+  "level": 1,
+  "result": "joy_of_tinkering:chopping",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "joy_of_tinkering:rockpunchers"
+  }
+}

@@ -2,6 +2,7 @@ package com.snackpirate.joy_of_tinkering.modifiers.modules;
 
 import com.snackpirate.joy_of_tinkering.modifiers.hooks.HarvestCheckModifierHook;
 import com.snackpirate.joy_of_tinkering.registries.JOTModifierHooks;
+import com.snackpirate.joy_of_tinkering.registries.JOTModifierIds;
 import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
@@ -11,10 +12,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.TierSortingRegistry;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import org.jetbrains.annotations.Nullable;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
 import slimeknights.mantle.data.loadable.record.SingletonLoader;
+import slimeknights.mantle.data.predicate.block.BlockPredicate;
 import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -27,6 +30,7 @@ import slimeknights.tconstruct.library.module.ModuleHook;
 import slimeknights.tconstruct.library.tools.context.ToolHarvestContext;
 import slimeknights.tconstruct.library.tools.definition.module.ToolHooks;
 import slimeknights.tconstruct.library.tools.definition.module.mining.IsEffectiveToolHook;
+import slimeknights.tconstruct.library.tools.definition.module.mining.MiningTierToolHook;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import slimeknights.tconstruct.library.utils.HarvestTiers;
@@ -62,7 +66,13 @@ public enum FistMiningModule implements ModifierModule, BreakSpeedModifierHook, 
 		if (tool.isBroken()) {
 			return 0.3f;
 		}
-		float speed = IsEffectiveToolHook.isEffective(tool, state) ? tool.getStats().get(ToolStats.MINING_SPEED) : 1;
+		boolean isEffective = IsEffectiveToolHook.isEffective(tool, state) ||
+				(((tool.getModifierLevel(JOTModifierIds.chopping) > 0 &&
+						(BlockPredicate.tag(BlockTags.MINEABLE_WITH_AXE).matches(state) || BlockPredicate.tag(BlockTags.MINEABLE_WITH_HOE).matches(state))) ||
+				(tool.getModifierLevel(JOTModifierIds.scooping) > 0 &&
+						BlockPredicate.tag(BlockTags.MINEABLE_WITH_SHOVEL).matches(state))) &&
+						TierSortingRegistry.isCorrectTierForDrops(MiningTierToolHook.getTier(tool), state));
+		float speed = isEffective ? tool.getStats().get(ToolStats.MINING_SPEED) : 1;
 		return Math.max(1, tool.getHook(ToolHooks.MINING_SPEED).modifyDestroySpeed(tool, state, speed));
 	}
 

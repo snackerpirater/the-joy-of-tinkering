@@ -20,10 +20,9 @@
       "type": "tconstruct:grey_to_sprite",
       "palette": {
         "000": "FF000000",
-        "025": "FF565F59",
-        "026": "joy_of_tinkering:item/material/sculkbone_border",
-        "102": "joy_of_tinkering:item/material/sculkbone_border",
-        "140": "FF819988",
+        "063": "FF40576C",
+        "102": "FF6E757B",
+        "140": "FF8BA087",
         "178": "FFA2AF86",
         "216": "FFBBC39B",
         "255": "FFD1D6B6"

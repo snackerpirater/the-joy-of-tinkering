@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -67,6 +69,7 @@ import slimeknights.tconstruct.library.utils.BlockSideHitListener;
 import slimeknights.tconstruct.tools.data.material.MaterialIds;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 @Mod.EventBusSubscriber(modid = JoyOfTinkering.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -187,6 +190,7 @@ public class JOTServerEvents {
 						}
 					}
 					// update the speed
+					player.swing(InteractionHand.OFF_HAND);
 					event.setNewSpeed(speed);
 				}
 			}
@@ -235,7 +239,6 @@ public class JOTServerEvents {
 	private static final LevelingValue chance = LevelingValue.eachLevel(0.035f);
 	@SubscribeEvent
 	static void greedyBoots(LivingDropsEvent event) {
-
 		if (event.getSource().getEntity() instanceof Player player && player.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof ModifiableArmorItem) {
 			ToolStack tool = ToolStack.from(player.getItemBySlot(EquipmentSlot.FEET));
 			int greedLevel = tool.getModifierLevel(JOTModifierIds.greed);
@@ -257,6 +260,18 @@ public class JOTServerEvents {
 					}
 				}
 			}
+		}
+	}
+
+	@SubscribeEvent
+	static void dropSculkbone(LivingDropsEvent event) {
+		LivingEntity living = event.getEntity();
+		if (living.getType().is(EntityTypeTags.SKELETONS) && living.wasExperienceConsumed()) { //experienced consumed only happens when sculk eats the entity
+			Collection<ItemEntity> drops = event.getDrops();
+			int numBones = drops.stream().map(ItemEntity::getItem).filter(stack -> stack.is(JOTItemTags.lootableBones)).mapToInt(ItemStack::getCount).sum();
+//			JoyOfTinkering.LOGGER.info("num bones {}", numBones);
+			drops.removeIf(entity -> entity.getItem().is(JOTItemTags.lootableBones));
+			living.spawnAtLocation(new ItemStack(JOTItems.sculkbone, numBones));
 		}
 	}
 //	@SuppressWarnings({"deprecation", "OverrideOnly"})

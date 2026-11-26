@@ -9,6 +9,7 @@ import com.snackpirate.joy_of_tinkering.items.tools.JOTToolStats;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.*;
+import slimeknights.mantle.item.TooltipItem;
 import slimeknights.mantle.registration.object.ItemObject;
 import slimeknights.tconstruct.common.TinkerTags;
 import slimeknights.tconstruct.common.registration.CastItemObject;
@@ -68,6 +69,8 @@ public class JOTItems {
 
 	public static final ItemObject<ModifiableItem> greatmace = ITEMS.register("greatmace", () -> new ModifiableItem(new Item.Properties().stacksTo(1), JOTToolDefinitionProvider.greatmace));
 
+	public static final ItemObject<Item> sculkbone = ITEMS.register("sculkbone", () -> new TooltipItem(new Item.Properties()));
+
 	public static void addTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output) {
 		output.accept(JOTBlocks.slimebronze.getIngot());
 		output.accept(JOTBlocks.slimebronze.getNugget());
@@ -77,6 +80,7 @@ public class JOTItems {
 		output.accept(JOTBlocks.reverberite.getNugget());
 		output.accept(JOTBlocks.reverberite);
 		output.accept(JOTFluids.moltenReverberite.getBucket());
+		output.accept(sculkbone);
 		output.accept(BUCKET_OF_SLIME);
 		output.accept(BUCKET_OF_MAGMA_CUBE);
 		output.accept(BUCKET_OF_TERRACUBE);

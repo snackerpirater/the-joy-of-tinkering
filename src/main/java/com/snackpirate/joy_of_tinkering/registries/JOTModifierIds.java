@@ -77,6 +77,10 @@ public class JOTModifierIds {
 
 	public static final ModifierId echoic = modId("echoic");
 
+	public static final ModifierId scooping = modId("scooping");
+
+	public static final ModifierId chopping = modId("chopping");
+
 
 	public static ModifierId modId(String id) {
 		return new ModifierId(JoyOfTinkering.MOD_ID, id);

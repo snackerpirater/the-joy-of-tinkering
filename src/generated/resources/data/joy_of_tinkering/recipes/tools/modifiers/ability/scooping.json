@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "minecraft:dirt"
+    },
+    {
+      "tag": "forge:ingots/steel"
+    },
+    {
+      "item": "minecraft:dirt"
+    }
+  ],
+  "level": 1,
+  "result": "joy_of_tinkering:scooping",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "joy_of_tinkering:rockpunchers"
+  }
+}

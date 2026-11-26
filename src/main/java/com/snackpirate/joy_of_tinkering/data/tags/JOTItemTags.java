@@ -6,6 +6,7 @@ import com.snackpirate.joy_of_tinkering.registries.JOTItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -36,7 +37,8 @@ public class JOTItemTags extends ItemTagsProvider {
 	public static TagKey<Item> MOD_GUNS = ItemTags.create(JoyOfTinkering.id("modifiable_guns"));
 	public static TagKey<Item> JUNKSHOT_AMMO = ItemTags.create(JoyOfTinkering.id("junkshot_ammo"));
 	public static TagKey<Item> PROPELLANTS = ItemTags.create(JoyOfTinkering.id("propellants"));
-	@Override
+	public static TagKey<Item> lootableBones = ItemTags.create(JoyOfTinkering.id("lootable_bones"));
+ 	@Override
 	protected void addTags(HolderLookup.Provider pProvider) {
 		tag(TERRAGUARD_CONSUMABLE).add(Items.CLAY, Items.CLAY_BALL);
 
@@ -80,7 +82,8 @@ public class JOTItemTags extends ItemTagsProvider {
 		tag(JUNKSHOT_AMMO).add(Items.FIREWORK_ROCKET).addTag(THROWN_AMMO).addTag(ItemTags.ARROWS);
 		tag(PROPELLANTS).add(Items.MAGMA_CREAM, Items.GUNPOWDER, Items.GLOWSTONE_DUST, Items.SUGAR, Items.BONE_MEAL, JOTItems.powderSnowBottle.get(), Items.PRISMARINE_CRYSTALS, Items.BLAZE_POWDER, Items.REDSTONE);
 //		tag(BANNER).add(TinkerTools.slimeWings.get());
-	}
+		tag(lootableBones).addTags(BONES, WITHER_BONES).addOptional(ResourceLocation.parse("irons_spellbooks:frozen_bone"));
+	 }
 
 	@SafeVarargs
 	private void addToolTags(ItemLike tool, TagKey<Item>... tags) {

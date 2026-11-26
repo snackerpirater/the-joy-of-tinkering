@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#tconstruct:bones",
+    "#forge:wither_bones",
+    {
+      "id": "irons_spellbooks:frozen_bone",
+      "required": false
+    }
+  ]
+}

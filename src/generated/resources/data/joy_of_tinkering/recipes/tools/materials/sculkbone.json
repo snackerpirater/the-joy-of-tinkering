@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "joy_of_tinkering:sculkbone"
+  },
+  "material": "joy_of_tinkering:sculkbone",
+  "needed": 1,
+  "value": 1
+}

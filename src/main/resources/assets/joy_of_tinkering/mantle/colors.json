@@ -34,7 +34,10 @@
 
     "overheat": "#ff8f3b",
     "crushing": "#da3736",
-    "echoic": "#007782"
+    "echoic": "#007782",
+
+    "scooping": "#91533b",
+    "chopping": "#d49d60"
   },
   "material.joy_of_tinkering": {
     "slimebronze": "#ff8f3b",
@@ -42,6 +45,7 @@
     "shimmervine.twisting": "#05dfc6",
     "shimmervine.weeping": "#ff866f",
     "glow_berry_vine":  "#f4c05e",
-    "reverberite": "#007782"
+    "reverberite": "#007782",
+    "sculkbone": "#819988"
   }
 }

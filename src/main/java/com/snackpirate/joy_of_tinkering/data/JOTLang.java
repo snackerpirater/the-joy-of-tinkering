@@ -182,6 +182,12 @@ public class JOTLang extends LanguageProvider {
 		addItem(JOTBlocks.reverberite::getNugget, "Reverberite Nugget");
 		addFluid(JOTFluids.moltenReverberite, "Molten Reverberite", "");
 
+		addItem(JOTItems.sculkbone, "Sculkbone");
+		add(JOTItems.sculkbone.get().getDescriptionId() + ".tooltip", "Obtained from killing skeletons near a sculk catalyst");
+		addMaterial(sculkbone, "Sculkbone", "Sculker me timbers", "Place H. Older");
+
+		addModifier(JOTModifierIds.scooping, "Scooping", "Scoop-de-woop", "Allows the Rockpunchers to mine dirt");
+		addModifier(JOTModifierIds.chopping, "Chopping", "Chop chop, get to it!", "Allows the Rockpunchers to mine wood");
 	}
 
 	public void addModifier(ModifierId modifier, String name, String flavour, String desc) {

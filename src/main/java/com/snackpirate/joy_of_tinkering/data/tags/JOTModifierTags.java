@@ -32,6 +32,7 @@ public class JOTModifierTags extends AbstractModifierTagProvider {
 		tag(TinkerTags.Modifiers.COSMETIC_SLOTLESS).add(JOTModifierIds.elytraBanner.getId());
 		tag(BULLET_SUPPLYING).add(JOTModifierIds.bulkBandolier, JOTModifierIds.trickBandolier);
 		tag(TinkerTags.Modifiers.EXTRACT_MODIFIER_BLACKLIST).add(JOTModifierIds.elytraBanner.getId());
+		tag(TinkerTags.Modifiers.CHESTPLATE_ABILITIES).add(JOTModifierIds.scooping, JOTModifierIds.chopping);
 	}
 
 	@Override

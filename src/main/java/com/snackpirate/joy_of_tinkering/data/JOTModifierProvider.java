@@ -213,6 +213,14 @@ public class JOTModifierProvider extends AbstractModifierProvider {
 				.addModule(new EchoCounterattackModule(LevelingValue.flat(1f), LevelingValue.flat(1), LevelingInt.flat(3), LevelingValue.ZERO, 1, ModifierCondition.ANY_TOOL))
 //                .addModule(MobEffectModule.builder(JOTEffects.echoing.get()).chance(LevelingValue.ONE).applyBeforeMelee(true).time(RandomLevelingValue.perLevel(60f, 40f)).buildWeapon())
                 .build();
+
+		buildModifier(scooping)
+				.levelDisplay(ModifierLevelDisplay.NO_LEVELS)
+				.build();
+
+		buildModifier(chopping)
+				.levelDisplay(ModifierLevelDisplay.NO_LEVELS)
+				.build();
 	}
 
 	@Override

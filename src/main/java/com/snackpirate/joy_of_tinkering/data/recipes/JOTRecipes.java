@@ -44,6 +44,7 @@ import slimeknights.tconstruct.library.recipe.casting.material.MaterialCastingRe
 import slimeknights.tconstruct.library.recipe.casting.material.ToolCastingRecipe;
 import slimeknights.tconstruct.library.recipe.ingredient.MaterialIngredient;
 import slimeknights.tconstruct.library.recipe.material.MaterialRecipe;
+import slimeknights.tconstruct.library.recipe.material.MaterialRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.ModifierRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.partbuilder.recycle.PartBuilderToolRecycleBuilder;
 import slimeknights.tconstruct.library.recipe.tinkerstation.building.MaterialSwappingRecipeBuilder;
@@ -276,6 +277,27 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 				.part(TinkerToolParts.toughHandle)
 				.save(consumer, location(recyclingFolder + "decimator"));
 
+		ModifierRecipeBuilder.modifier(chopping)
+				.addInput(ItemTags.LOGS)
+				.addInput(TinkerMaterials.steel.getIngotTag())
+				.addInput(ItemTags.LOGS)
+				.exactLevel(1)
+				.setSlots(SlotType.ABILITY, 1)
+				.setTools(Ingredient.of(JOTItems.ROCKPUNCHERS))
+				.saveSalvage(consumer, prefix(chopping, abilitySalvage))
+				.save(consumer, prefix(chopping, abilityFolder));
+
+		ModifierRecipeBuilder.modifier(scooping)
+				.addInput(Items.DIRT)
+				.addInput(TinkerMaterials.steel.getIngotTag())
+				.addInput(Items.DIRT)
+				.exactLevel(1)
+				.setSlots(SlotType.ABILITY, 1)
+				.setTools(Ingredient.of(JOTItems.ROCKPUNCHERS))
+				.saveSalvage(consumer, prefix(scooping, abilitySalvage))
+				.save(consumer, prefix(scooping, abilityFolder));
+
+		MaterialRecipeBuilder.materialRecipe(JOTMaterialIds.sculkbone).setIngredient(JOTItems.sculkbone).setNeeded(1).setValue(1).save(consumer, prefix(JOTMaterialIds.sculkbone, materialsFolder));
 	}
 
 	private static final String buildingFolder = "tools/building/";
