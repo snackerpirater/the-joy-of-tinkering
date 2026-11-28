@@ -7,8 +7,13 @@ import com.snackpirate.joy_of_tinkering.items.tools.FiringMechanismMaterialStats
 import com.snackpirate.joy_of_tinkering.items.tools.GunBarrelMaterialStats;
 import com.snackpirate.joy_of_tinkering.items.tools.JOTToolStats;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
+import net.minecraftforge.fluids.FluidStack;
+import slimeknights.mantle.item.ContainerFoodItem;
 import slimeknights.mantle.item.TooltipItem;
 import slimeknights.mantle.registration.object.ItemObject;
 import slimeknights.tconstruct.common.TinkerTags;
@@ -19,6 +24,7 @@ import slimeknights.tconstruct.library.materials.definition.IMaterial;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariant;
 import slimeknights.tconstruct.library.materials.stats.MaterialStatsId;
 import slimeknights.tconstruct.library.modifiers.ModifierManager;
+import slimeknights.tconstruct.library.recipe.FluidValues;
 import slimeknights.tconstruct.library.recipe.modifiers.ModifierRecipeLookup;
 import slimeknights.tconstruct.library.tools.definition.ModifiableArmorMaterial;
 import slimeknights.tconstruct.library.tools.definition.module.material.ToolMaterialHook;
@@ -28,6 +34,8 @@ import slimeknights.tconstruct.library.tools.item.ModifiableItem;
 import slimeknights.tconstruct.library.tools.item.armor.MultilayerArmorItem;
 import slimeknights.tconstruct.library.tools.nbt.MaterialNBT;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
+import slimeknights.tconstruct.shared.TinkerEffects;
+import slimeknights.tconstruct.shared.block.SlimeType;
 import slimeknights.tconstruct.tools.TinkerTools;
 import slimeknights.tconstruct.tools.data.material.MaterialIds;
 import slimeknights.tconstruct.tools.item.ModifierCrystalItem;
@@ -71,6 +79,10 @@ public class JOTItems {
 
 	public static final ItemObject<Item> sculkbone = ITEMS.register("sculkbone", () -> new TooltipItem(new Item.Properties()));
 
+	public static final ItemObject<Item> melanchorBall = ITEMS.register("melanchor_ball", () -> new TooltipItem(new Item.Properties()));
+	public static final FoodProperties melanchor = new FoodProperties.Builder().alwaysEat().effect(() -> new MobEffectInstance(MobEffects.DARKNESS,  10 * 20), 1.0f).effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,  60 * 20, 1), 1.0f).build();
+	public static final ItemObject<Item> melanchorBottle = ITEMS.register("melanchor_bottle", () -> new ContainerFoodItem.FluidContainerFoodItem(new Item.Properties().stacksTo(16).food(melanchor).craftRemainder(Items.GLASS_BOTTLE), () -> new FluidStack(JOTFluids.melanchor.get(), FluidValues.BOTTLE)));
+
 	public static void addTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output) {
 		output.accept(JOTBlocks.slimebronze.getIngot());
 		output.accept(JOTBlocks.slimebronze.getNugget());
@@ -81,18 +93,23 @@ public class JOTItems {
 		output.accept(JOTBlocks.reverberite);
 		output.accept(JOTFluids.moltenReverberite.getBucket());
 		output.accept(sculkbone);
+		output.accept(melanchorBall);
+		output.accept(melanchorBottle);
+		output.accept(JOTFluids.melanchor.getBucket());
 		output.accept(BUCKET_OF_SLIME);
 		output.accept(BUCKET_OF_MAGMA_CUBE);
 		output.accept(BUCKET_OF_TERRACUBE);
 		output.accept(BUCKET_OF_SKYSLIME);
 		output.accept(BUCKET_OF_ENDERSLIME);
 		output.accept(powderSnowBottle);
+		output.accept(JOTFluids.moltenEcho.getBucket());
 
 		output.accept(ToolBuildHandler.buildItemFromMaterials(TinkerTools.slimesuit.get(ArmorItem.Type.HELMET), MaterialNBT.of(MaterialRegistry.getMaterial(MaterialIds.earthslime), MaterialRegistry.getMaterial(MaterialIds.earthslime))));
 		output.accept(ToolBuildHandler.buildItemFromMaterials(TinkerTools.slimesuit.get(ArmorItem.Type.HELMET), MaterialNBT.of(MaterialRegistry.getMaterial(MaterialIds.magma), MaterialRegistry.getMaterial(MaterialIds.magma))));
 		output.accept(ToolBuildHandler.buildItemFromMaterials(TinkerTools.slimesuit.get(ArmorItem.Type.HELMET), MaterialNBT.of(MaterialRegistry.getMaterial(MaterialIds.clay), MaterialRegistry.getMaterial(MaterialIds.clay))));
 		output.accept(ToolBuildHandler.buildItemFromMaterials(TinkerTools.slimesuit.get(ArmorItem.Type.HELMET), MaterialNBT.of(MaterialRegistry.getMaterial(MaterialIds.skyslime), MaterialRegistry.getMaterial(MaterialIds.skyslime))));
 		output.accept(ToolBuildHandler.buildItemFromMaterials(TinkerTools.slimesuit.get(ArmorItem.Type.HELMET), MaterialNBT.of(MaterialRegistry.getMaterial(MaterialIds.enderslime), MaterialRegistry.getMaterial(MaterialIds.enderslime))));
+		output.accept(ToolBuildHandler.buildItemFromMaterials(TinkerTools.slimesuit.get(ArmorItem.Type.HELMET), MaterialNBT.of(MaterialRegistry.getMaterial(JOTMaterialIds.sculkbone), MaterialRegistry.getMaterial(JOTMaterialIds.melanchor))));
 
 		ToolBuildHandler.addVariants(output::accept, JOTItems.REVOLVER.get(), "");
 		ToolBuildHandler.addVariants(output::accept, JOTItems.RIFLE.get(), "");

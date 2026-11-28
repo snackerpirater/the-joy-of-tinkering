@@ -20,10 +20,7 @@ import net.minecraftforge.registries.RegistryObject;
 import slimeknights.mantle.fluid.transfer.AbstractFluidContainerTransferProvider;
 import slimeknights.mantle.fluid.transfer.FillFluidContainerTransfer;
 import slimeknights.mantle.recipe.data.ICommonRecipeHelper;
-import slimeknights.mantle.recipe.helper.ItemOutput;
-import slimeknights.mantle.recipe.helper.LoadableRecipeSerializer;
-import slimeknights.mantle.recipe.helper.SimpleFinishedRecipe;
-import slimeknights.mantle.recipe.helper.SimpleRecipeSerializer;
+import slimeknights.mantle.recipe.helper.*;
 import slimeknights.mantle.recipe.ingredient.FluidIngredient;
 import slimeknights.mantle.recipe.ingredient.SizedIngredient;
 import slimeknights.mantle.registration.deferred.SynchronizedDeferredRegister;
@@ -45,12 +42,14 @@ import slimeknights.tconstruct.library.recipe.casting.material.ToolCastingRecipe
 import slimeknights.tconstruct.library.recipe.ingredient.MaterialIngredient;
 import slimeknights.tconstruct.library.recipe.material.MaterialRecipe;
 import slimeknights.tconstruct.library.recipe.material.MaterialRecipeBuilder;
+import slimeknights.tconstruct.library.recipe.melting.MeltingRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.modifiers.adding.ModifierRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.partbuilder.recycle.PartBuilderToolRecycleBuilder;
 import slimeknights.tconstruct.library.recipe.tinkerstation.building.MaterialSwappingRecipeBuilder;
 import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildingRecipe;
 import slimeknights.tconstruct.library.recipe.tinkerstation.building.ToolBuildingRecipeBuilder;
 import slimeknights.tconstruct.library.tools.SlotType;
+import slimeknights.tconstruct.shared.TinkerCommons;
 import slimeknights.tconstruct.shared.TinkerMaterials;
 import slimeknights.tconstruct.shared.block.SlimeType;
 import slimeknights.tconstruct.tools.TinkerModifiers;
@@ -88,6 +87,7 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 		String materialsFolder = "tools/materials/";
 		String recyclingFolder = "tools/recycling/";
 		String castingFolder = "smeltery/casting/";
+		String meltingFolder = "smeltery/melting/";
 		String alloyFolder = "smeltery/alloys/";
 		String partsFolder = "tools/parts/";
 
@@ -265,10 +265,12 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 		AlloyRecipeBuilder.alloy(JOTFluids.moltenReverberite, FluidValues.INGOT * 4)
 				.addInput(TinkerFluids.moltenIron.ingredient(FluidValues.INGOT * 2))
 				.addInput(TinkerFluids.moltenAmethyst.ingredient(FluidValues.GEM))
-				.addInput(TinkerFluids.moltenClay.ingredient(FluidValues.BRICK))
+				.addInput(JOTFluids.moltenEcho.ingredient(FluidValues.GEM))
 				.save(consumer, prefix(JOTFluids.moltenReverberite, alloyFolder));
 		metalCrafting(consumer, JOTBlocks.reverberite, "crafting/materials/");
 
+		gemCasting(consumer, JOTFluids.moltenEcho, Items.ECHO_SHARD, castingFolder + "echo_shard");
+		MeltingRecipeBuilder.melting(Ingredient.of(Items.ECHO_SHARD), FluidOutput.fromFluid(JOTFluids.moltenEcho.get(), FluidValues.GEM), 1300, 10).save(consumer, location(meltingFolder));
 
 		PartBuilderToolRecycleBuilder.tool(JOTItems.DECIMATOR)
 				.part(TinkerToolParts.largePlate)
@@ -298,6 +300,20 @@ public class JOTRecipes extends RecipeProvider implements IMaterialRecipeHelper,
 				.save(consumer, prefix(scooping, abilityFolder));
 
 		MaterialRecipeBuilder.materialRecipe(JOTMaterialIds.sculkbone).setIngredient(JOTItems.sculkbone).setNeeded(1).setValue(1).save(consumer, prefix(JOTMaterialIds.sculkbone, materialsFolder));
+
+		slimeskull(consumer, JOTMaterialIds.sculkbone, Items.SCULK_SHRIEKER, armorFolder);
+
+		MeltingRecipeBuilder.melting(Ingredient.of(JOTItems.melanchorBall), JOTFluids.melanchor.get(), FluidValues.SLIMEBALL, 1f).save(consumer, location(meltingFolder + "melanchor_ball"));
+		ItemCastingRecipeBuilder.tableRecipe(JOTItems.melanchorBall)
+				.setFluidAndTime(JOTFluids.melanchor, FluidValues.SLIMEBALL)
+				.save(consumer, location(castingFolder + "melanchor_ball"));
+		ItemCastingRecipeBuilder.tableRecipe(JOTItems.melanchorBottle)
+				.setFluid(JOTFluids.melanchor.ingredient(FluidValues.SLIMEBALL))
+				.setCoolingTime(1)
+				.setCast(Items.GLASS_BOTTLE, true)
+				.save(consumer, location(castingFolder + "melanchor_bottle"));
+		MaterialRecipeBuilder.materialRecipe(JOTMaterialIds.melanchor).setIngredient(JOTItems.melanchorBall).setValue(1).setNeeded(1).save(consumer, location(materialsFolder + "melanchor"));
+		materialMeltingCasting(consumer, JOTMaterialIds.melanchor, JOTFluids.melanchor, FluidValues.SLIMEBALL, materialsFolder);
 	}
 
 	private static final String buildingFolder = "tools/building/";

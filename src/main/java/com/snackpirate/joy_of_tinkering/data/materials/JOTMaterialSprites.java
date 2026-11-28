@@ -103,7 +103,7 @@ public class JOTMaterialSprites extends AbstractMaterialSpriteProvider {
 						.addTexture(255, glowBerryTexture)
 						.build());
 
-        buildMaterial(reverberite).meleeHarvest().ranged().armor().maille().repairKit()
+        buildMaterial(reverberite).meleeHarvest().ranged().repairKit()
                 .statType(JOTToolStats.Statless.BULLET_CASING)
                 .statType(GunBarrelMaterialStats.ID)
                 .statType(FiringMechanismMaterialStats.ID)
@@ -129,6 +129,17 @@ public class JOTMaterialSprites extends AbstractMaterialSpriteProvider {
 						.addARGB(255, 0xFFd1d6b6)
 						.build()
 				);
+		buildMaterial(melanchor)
+				.slime().arrowHead()
+				.fallbacks("slime")
+				.transformer(new RecolorSpriteTransformer(GreyToColorMapping.builderFromBlack()
+						.addARGB(63,  0xFF212121)
+						.addARGB(102, 0xFF22272e)
+						.addARGB(140, 0xFF28394d)
+						.addARGB(178, 0xFF314558)
+						.addARGB(216, 0xFF466279)
+						.addARGB(255, 0xFF587b98)
+						.build()));
 
 	}
 	public static class RenderInfo extends AbstractMaterialRenderInfoProvider {
@@ -147,6 +158,7 @@ public class JOTMaterialSprites extends AbstractMaterialSpriteProvider {
 			buildRenderInfo(sugar).color(0xffffff).fallbacks("crystal");
             buildRenderInfo(reverberite).color(0x007782).fallbacks("crystalline", "metal_contrast", "metal").luminosity(7);
 			buildRenderInfo(sculkbone).color(0xd1d6b6).fallbacks("bone");
+			buildRenderInfo(melanchor).color(0x466279).fallbacks("slime");
 		}
 
 		@Override

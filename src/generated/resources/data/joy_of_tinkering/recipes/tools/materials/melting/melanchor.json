@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "joy_of_tinkering:melanchor",
+  "result": {
+    "amount": 250,
+    "fluid": "joy_of_tinkering:melanchor"
+  },
+  "temperature": 500
+}

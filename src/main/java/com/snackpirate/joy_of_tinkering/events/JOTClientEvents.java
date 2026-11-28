@@ -6,16 +6,15 @@ import com.snackpirate.joy_of_tinkering.entity.ModifiableBulletRenderer;
 import com.snackpirate.joy_of_tinkering.items.JOTHeadType;
 import com.snackpirate.joy_of_tinkering.modifiers.models.BannerElytraTextureSupplier;
 import com.snackpirate.joy_of_tinkering.modifiers.models.TrimElytraTextureSupplier;
-import com.snackpirate.joy_of_tinkering.registries.JOTEffects;
-import com.snackpirate.joy_of_tinkering.registries.JOTEntities;
-import com.snackpirate.joy_of_tinkering.registries.JOTItems;
-import com.snackpirate.joy_of_tinkering.registries.JOTMaterialIds;
+import com.snackpirate.joy_of_tinkering.registries.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.client.model.SkullModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.FogType;
@@ -75,6 +74,9 @@ public class JOTClientEvents {
 			TinkerItemProperties.registerToolProperties(JOTItems.ROCKPUNCHERS);
 			TinkerItemProperties.registerToolProperties(JOTItems.LAVA_LOAFERS);
 		});
+
+		ItemBlockRenderTypes.setRenderLayer(JOTFluids.melanchor.getStill(), RenderType.translucent());
+		ItemBlockRenderTypes.setRenderLayer(JOTFluids.melanchor.getFlowing(), RenderType.translucent());
 	}
 
 	@SubscribeEvent

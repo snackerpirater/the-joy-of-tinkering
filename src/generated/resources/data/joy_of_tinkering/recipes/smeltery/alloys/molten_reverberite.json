@@ -10,8 +10,8 @@
       "tag": "tconstruct:molten_amethyst"
     },
     {
-      "amount": 250,
-      "tag": "tconstruct:molten_clay"
+      "amount": 100,
+      "tag": "joy_of_tinkering:molten_echo"
     }
   ],
   "result": {

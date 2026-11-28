@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "joy_of_tinkering:melanchor_ball"
+  },
+  "result": {
+    "amount": 250,
+    "fluid": "joy_of_tinkering:melanchor"
+  },
+  "temperature": 500,
+  "time": 50
+}

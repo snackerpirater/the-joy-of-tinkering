@@ -181,10 +181,22 @@ public class JOTLang extends LanguageProvider {
 		addItem(JOTBlocks.reverberite::getIngot, "Reverberite Ingot");
 		addItem(JOTBlocks.reverberite::getNugget, "Reverberite Nugget");
 		addFluid(JOTFluids.moltenReverberite, "Molten Reverberite", "");
-
+		addFluid(JOTFluids.moltenEcho, "Molten Echo", "");
+		
 		addItem(JOTItems.sculkbone, "Sculkbone");
 		add(JOTItems.sculkbone.get().getDescriptionId() + ".tooltip", "Obtained from killing skeletons near a sculk catalyst");
 		addMaterial(sculkbone, "Sculkbone", "Sculker me timbers", "Place H. Older");
+		add("material.joy_of_tinkering.sculkbone.skull", "Shrieker");
+
+		addItem(JOTItems.melanchorBall, "Melanchor Ball");
+		addItem(JOTItems.melanchorBottle, "Melanchor Bottle");
+		addFluid(JOTFluids.melanchor, "Melanchor", "");
+		addMaterial(melanchor, "Melanchor", "Tinkering, tinkering, tinkering in the dark", "");
+		add("item.tconstruct.slime_helmet.material.joy_of_tinkering.melanchor", "Melanskull");
+		add("item.tconstruct.slimy_chestplate.material.joy_of_tinkering.melanchor", "Melancage");
+		add("item.tconstruct.slime_leggings.material.joy_of_tinkering.melanchor", "Melanshell");
+		add("item.tconstruct.slime_boots.material.joy_of_tinkering.melanchor", "Melanboots");
+		add("item.tconstruct.slime_wings.material.joy_of_tinkering.melanchor", "Melanytra");
 
 		addModifier(JOTModifierIds.scooping, "Scooping", "Scoop-de-woop", "Allows the Rockpunchers to mine dirt");
 		addModifier(JOTModifierIds.chopping, "Chopping", "Chop chop, get to it!", "Allows the Rockpunchers to mine wood");

@@ -17,6 +17,7 @@ public class JOTMaterialData extends AbstractMaterialDataProvider {
 		material(sugar).tier(1).sort(ORDER_RANGED+6).craftable();
         material(reverberite).tier(4).sort(ORDER_WEAPON+7).craftable(false);
 		material(sculkbone).tier(4).sort(ORDER_WEAPON + 8).craftable();
+		material(melanchor).tier(4).sort(ORDER_GENERAL+8).craftable(true);
 	}
 
 	@Override

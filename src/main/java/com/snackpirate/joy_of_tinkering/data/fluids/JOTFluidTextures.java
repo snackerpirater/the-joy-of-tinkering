@@ -6,6 +6,7 @@ import com.snackpirate.joy_of_tinkering.registries.JOTFluids;
 import net.minecraft.data.PackOutput;
 import org.jetbrains.annotations.NotNull;
 import slimeknights.mantle.fluid.texture.AbstractFluidTextureProvider;
+import slimeknights.tconstruct.TConstruct;
 import slimeknights.tconstruct.fluids.data.FluidBucketModelProvider;
 
 public class JOTFluidTextures extends AbstractFluidTextureProvider {
@@ -15,8 +16,10 @@ public class JOTFluidTextures extends AbstractFluidTextureProvider {
 
 	@Override
 	public void addTextures() {
-		texture(JOTFluids.moltenSlimebronze).root(JoyOfTinkering.id("fluid/molten_slimebronze/")).still().flowing().color(0xffffffff).overlay().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
-		texture(JOTFluids.moltenReverberite).root(JoyOfTinkering.id("fluid/molten_reverberite/")).still().flowing().color(0xffffffff).overlay().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
+		texture(JOTFluids.moltenSlimebronze).root(JoyOfTinkering.id("fluid/molten_slimebronze/")).still().flowing().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
+		texture(JOTFluids.moltenReverberite).root(JoyOfTinkering.id("fluid/molten_reverberite/")).still().flowing().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
+		texture(JOTFluids.moltenEcho).root(TConstruct.getResource("fluid/molten/")).still().flowing().color(0xff034150).overlay().camera().cameraOpacity(0.3f).fog(FogShape.SPHERE, 0.25f, 2).calculateFogColor(true);
+		texture(JOTFluids.melanchor).root(JoyOfTinkering.id("fluid/melanchor/")).still().cameraOpacity(0.3f).flowing().camera().fog(FogShape.SPHERE, 0.25f, 4).calculateFogColor(true);
 	}
 
 	@Override

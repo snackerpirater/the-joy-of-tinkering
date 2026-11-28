@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_table",
+  "cooling_time": 83,
+  "fluid": {
+    "amount": 250,
+    "tag": "joy_of_tinkering:melanchor"
+  },
+  "result": "joy_of_tinkering:melanchor_ball"
+}

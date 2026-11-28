@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "minecraft:echo_shard"
+  },
+  "result": {
+    "amount": 100,
+    "fluid": "joy_of_tinkering:molten_echo"
+  },
+  "temperature": 1300,
+  "time": 10
+}

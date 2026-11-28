@@ -51,10 +51,11 @@ public class JOTMaterialTraits extends AbstractMaterialTraitDataProvider {
 		addDefaultTraits(shimmervine, JOTModifierIds.greed);
 		addTraits(shimmervine, StatlessMaterialStats.CUIRASS.getIdentifier(), ModifierIds.reinforced);
 		addTraits(shimmervine, RepairStats.LACES.getId(), JOTModifierIds.greedy);
-		addDefaultTraits(glowBerryVine, ModifierIds.lightspeed);
+//		addDefaultTraits(glowBerryVine, ModifierIds.lightspeed);
 
         addDefaultTraits(reverberite, JOTModifierIds.echoic);
 		addDefaultTraits(sculkbone, JOTModifierIds.echoic);
+		addDefaultTraits(melanchor, JOTModifierIds.echoic);
 	}
 
 	@Override

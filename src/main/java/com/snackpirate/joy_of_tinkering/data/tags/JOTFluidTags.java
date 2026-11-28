@@ -30,6 +30,10 @@ public class JOTFluidTags extends FluidTagsProvider {
 	protected void addTags(HolderLookup.@NotNull Provider pProvider) {
 		fluidTag(JOTFluids.moltenSlimebronze);
 		fluidTag(JOTFluids.moltenReverberite);
+		fluidTag(JOTFluids.moltenEcho);
+		fluidTag(JOTFluids.melanchor);
 		this.tag(TinkerTags.Fluids.METAL_TOOLTIPS).addTags(JOTFluids.moltenSlimebronze.getTag(), JOTFluids.moltenReverberite.getTag());
+		this.tag(TinkerTags.Fluids.SMALL_GEM_TOOLTIPS).addTag(JOTFluids.moltenEcho.getTag());
+		this.tag(TinkerTags.Fluids.SLIME_TOOLTIPS).addTags(JOTFluids.melanchor.getTag());
 	}
 }

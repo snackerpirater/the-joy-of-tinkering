@@ -1,0 +1,14 @@
+{
+  "camera": "tconstruct:fluid/molten/camera",
+  "camera_opacity": 0.3,
+  "color": "FF034150",
+  "flowing": "tconstruct:fluid/molten/flowing",
+  "fog": {
+    "calculate_color": true,
+    "end": 2.0,
+    "shape": "sphere",
+    "start": 0.25
+  },
+  "overlay": "tconstruct:fluid/molten/overlay",
+  "still": "tconstruct:fluid/molten/still"
+}

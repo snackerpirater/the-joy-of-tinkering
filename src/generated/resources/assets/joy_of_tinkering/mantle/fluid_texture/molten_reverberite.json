@@ -9,6 +9,5 @@
     "shape": "sphere",
     "start": 0.25
   },
-  "overlay": "joy_of_tinkering:fluid/molten_reverberite/overlay",
   "still": "joy_of_tinkering:fluid/molten_reverberite/still"
 }

@@ -1,0 +1,9 @@
+{
+  "stats": {
+    "tconstruct:arrow_head": {},
+    "tconstruct:slime": {
+      "durability": 225,
+      "overslime_capacity": 0
+    }
+  }
+}

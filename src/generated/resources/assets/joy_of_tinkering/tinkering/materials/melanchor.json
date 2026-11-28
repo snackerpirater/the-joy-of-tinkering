@@ -1,0 +1,29 @@
+{
+  "color": "FF466279",
+  "fallbacks": [
+    "slime"
+  ],
+  "generator": {
+    "supported_stats": [
+      "tconstruct:slime",
+      "tconstruct:slimesuit",
+      "tconstruct:repair_kit",
+      "tconstruct:arrow_head"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": {
+          "000": "FF000000",
+          "063": "FF212121",
+          "102": "FF22272E",
+          "140": "FF28394D",
+          "178": "FF314558",
+          "216": "FF466279",
+          "255": "FF587B98"
+        }
+      }
+    }
+  }
+}
