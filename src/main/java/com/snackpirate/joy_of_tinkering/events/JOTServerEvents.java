@@ -9,6 +9,8 @@ import com.snackpirate.joy_of_tinkering.data.tags.JOTItemTags;
 import com.snackpirate.joy_of_tinkering.registries.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
@@ -24,6 +26,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.SculkShriekerBlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.phys.HitResult;
@@ -272,6 +276,37 @@ public class JOTServerEvents {
 //			JoyOfTinkering.LOGGER.info("num bones {}", numBones);
 			drops.removeIf(entity -> entity.getItem().is(JOTItemTags.lootableBones));
 			living.spawnAtLocation(new ItemStack(JOTItems.sculkbone, numBones));
+		}
+	}
+
+	@SubscribeEvent
+	static void harvestMelanchor(PlayerInteractEvent.RightClickBlock event) {
+		Player player = event.getEntity();
+		if (player.getItemInHand(event.getHand()).is(Items.GLASS_BOTTLE) || player.getItemInHand(event.getHand()).is(Items.BUCKET)) {
+//			JoyOfTinkering.LOGGER.info("bottle click");
+			if (player.level().getBlockState(event.getPos()).is(Blocks.SCULK_SHRIEKER)) {
+//				JoyOfTinkering.LOGGER.info("shrieker click");
+				player.level().playSound(player, event.getPos(), SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS);
+				player.swing(event.getHand());
+				if (event.getLevel() instanceof ServerLevel server) {
+					((SculkShriekerBlockEntity) player.level().getBlockEntity(event.getPos())).tryShriek(server, (ServerPlayer) player);
+				}
+				if (event.getItemStack().is(Items.GLASS_BOTTLE)) {
+					if (!player.getAbilities().instabuild) event.getItemStack().shrink(1);
+					if (event.getItemStack().isEmpty()) {
+						player.setItemInHand(event.getHand(), JOTItems.melanchorBottle.get().getDefaultInstance());
+					} else {
+						player.addItem(JOTItems.melanchorBottle.get().getDefaultInstance());
+					}
+				} else if (event.getItemStack().is(Items.BUCKET)) {
+					if (!player.getAbilities().instabuild) event.getItemStack().shrink(1);
+					if (event.getItemStack().isEmpty()) {
+						player.setItemInHand(event.getHand(), JOTFluids.melanchor.getBucket().getDefaultInstance());
+					} else {
+						player.addItem(JOTFluids.melanchor.getBucket().getDefaultInstance());
+					}
+				}
+			}
 		}
 	}
 //	@SuppressWarnings({"deprecation", "OverrideOnly"})
